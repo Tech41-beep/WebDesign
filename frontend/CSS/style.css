@@ -1,0 +1,346 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: aliceblue;
+
+
+}
+.menu-icon{
+    display: none;
+}
+.menu-icon{
+    display:none;
+}
+.nav-links a{
+    color:black;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+
+.navbar{
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    font-size:19px;
+    height: 100px;
+
+}
+
+nav .navbar{
+        position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 99999;
+    background: red;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.btn-open{
+    padding:15px 30px;
+}
+.btn-open:hover{
+    transition: all 0.3s ;
+    transform: scale(1.2);
+    margin-left: 5px;
+    background-color: darkgreen;
+}
+.img img {
+    transition: transform 0.3s ease ;
+}
+.img img:hover {
+    transform: scale(1.04);
+    cursor: pointer;
+}
+.view-menu-btn:hover{
+     transition: all 0.3s  ;
+      transform: scale(1.07);
+    cursor: pointer;
+    background-color: darkgreen;
+}
+.today-btn:hover{
+     transition: all 0.3s  ;
+      transform: scale(1.07);
+    cursor: pointer;
+    background-color:aliceblue;
+    border:none;
+}
+
+.menu-container{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 30px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.category{
+    display: flex;
+    gap:120px;
+    margin-top: 40px;
+    justify-content: center;
+}
+.c1:hover, .c2:hover, .c3:hover{
+    transform: scale(1.06);
+    transition: all 0.3s;
+    margin-left: 20px;
+    cursor: pointer;
+    background-color: beige;
+}
+.middle-nav{
+    margin-left: 25px;
+    gap:10px;
+    font-size: 16px;
+    font-weight: 25px;
+}
+
+.middle-nav a{
+    gap: 15px;
+}
+.btn-open{
+    margin-right: 20px;
+}
+.hero{
+    margin-top: 100px;
+}
+
+/* view food */
+.view-action {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.btn-view-food {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #e67e22; /* Canteen Orange */
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 50px; /* Rounded pill shape */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+    border: 2px solid #e67e22;
+}
+
+.btn-view-food:hover {
+    border: none;
+    text-decoration:none;
+    background-color: white;
+    color: #e67e22;
+    
+    transform: scale(1.05); /* Slightly grows when hovered */
+    box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+}
+
+/* 
+@media (max-width: 600px) {
+    .menu-container{
+        grid-template-columns: repeat(1,1fr);
+        margin-left: 90px;
+        gap: 20px;
+    }
+    .category{
+     
+        gap: 40px;
+    }
+    .middle-nav{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-left: 0px;
+    }
+}
+@media (max-width: 908px)and (min-width:601px){
+    .menu-container{
+        grid-template-columns: repeat(2,1fr);
+        display: grid;
+        align-items: center;
+        justify-content: center;;
+        gap: 20px;
+    }
+    .category{
+     
+        gap: 40px;
+    }
+    .middle-nav{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-left: 0px;
+    }
+}
+     */
+    /* @media (max-width: 1300px)and (min-width:909px){
+    .menu-container{
+        grid-template-columns: repeat(2,1fr);
+        display: grid;
+        align-items: center;
+        justify-content: center;;
+        gap: 20px;
+    }
+    .category{
+     
+        gap: 40px;
+    }
+    .middle-nav{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-left: 0px;
+    }
+    */
+
+            /* categories Menu test */
+
+ 
+
+    /* ---------------------- */
+
+
+
+/* ==========================
+      RESPONSIVE
+   ========================== */
+   .navbar {
+    background-color: white;
+    padding: 15px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menu-icon {
+    display: block;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+@media (max-width: 991px) {
+    .menu-icon {
+        display: block;
+    }
+
+    /* Hide menu default */
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: beige;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+        z-index: 999;
+    }
+
+    /* Show menu */
+    .nav-links.active {
+        max-height: 300px;
+        padding: 20px 0;
+    }
+}
+
+
+
+    
+.hero {
+
+  color: #333;
+
+  background: linear-gradient(-45deg, white,yellow, #ffffff);
+  background-size: 400% 400%;
+  animation: bgMove 10s ease infinite;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+
+/*     
+body {
+
+  color: #333;
+
+  background: linear-gradient(-45deg, white,yellow, #ffffff);
+  background-size: 400% 400%;
+  animation: bgMove 10s ease infinite;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+} */
+
+.add-to-menu {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #22c55e; /* tailwind green-500 */
+            color: black ;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: 600;
+            
+        }
+        .add-to-menu a {
+          background-color: #22c55e;
+            
+        }
+        .add-to-menu:hover {
+            background-color: #16a34a; /* green-600 */
+        }
+        /* Sticky Category Bar */
+        .category-buttons {
+
+            top: 70px; /* Adjust based on your navbar height */
+            background: white;
+          
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+
+ .bossContainer > .container{
+    margin-left: 50px;
+ }
+  .bossContainer > .container-blog{
+    margin-left: 120px;
+ }
+ .contaier2{
+    margin-left: 150px;
+ }
+ body{
+   
+ } 

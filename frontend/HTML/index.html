@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Campus Canteen | Fresh Food Delivered</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/CSS/blog.css">
+    <link rel="stylesheet" href="/CSS/categories.css">
+    <link rel="stylesheet" href="/CSS/menu.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Responsive Navigation */
+        .menu-icon {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .menu-icon {
+                display: block;
+                cursor: pointer;
+                font-size: 1.8rem;
+                color: #333;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100px;
+                left: 0;
+                right: 0;
+                background-color: #fff;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                z-index: 100;
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+        }
+
+        /* Responsive Menu Grid */
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 20px;
+            padding: 20px;
+            margin-top: 120px;
+        }
+
+        @media (min-width: 576px) {
+            .menu-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .menu-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .menu-container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background-color: #f97316;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            background-color: #ea580c;
+            text-decoration: none;
+            color: white;
+        }
+
+        .menu-item {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar fixed-top bg-white shadow-lg" style="z-index: 99;">
+    <div class="container-fluid d-flex justify-content-between align-items-center px-4">
+        <!-- Hamburger Icon -->
+        <div class="menu-icon" id="menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <!-- Logo -->
+        <h1 class="logo m-0" style="font-size: 1.5rem; color: #10b981; font-weight: bold;">🍴 Campus Canteen</h1>
+
+        <!-- Navigation Links -->
+        <div class="nav-links d-flex" id="nav-links" style="gap: 1.5rem;">
+            <a href="index.html" class="text-dark text-decoration-none fw-bold">Home</a>
+            <a href="foodHub.html" class="text-dark text-decoration-none fw-bold">Shop</a>
+            <a href="blog.html" class="text-dark text-decoration-none fw-bold">Blog</a>
+            <a href="card.html" class="text-dark text-decoration-none fw-bold">About</a>
+            <a href="Contact.html" class="text-dark text-decoration-none fw-bold">Contact</a>
+        </div>
+
+        <!-- Login Button -->
+        <button class="btn btn-success text-white px-4" style="border-radius: 50px;">
+            <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <h1>🍽️ Welcome to Campus Canteen</h1>
+    <p>Fresh, delicious meals delivered to your table. Taste the difference!</p>
+    <a href="foodHub.html" class="cta-button">
+        <i class="fas fa-shopping-cart"></i> Order Now
+    </a>
+</section>
+
+<!-- Featured Article Section -->
+<div class="container mt-5">
+    <section class="featured-article bg-light p-5 rounded">
+        <div class="featured-container">
+            <div class="mb-3">
+                <span class="badge badge-success" style="font-size: 0.9rem;">Chef's Special</span>
+            </div>
+            <h2 class="mb-3" style="color: #059669; font-weight: bold;">The Secret to the Perfect Canteen Ramen</h2>
+            <p class="text-muted mb-4">Our head chef reveals the 24-hour broth process that makes our Wednesday special so famous among students.</p>
+            <div class="d-flex gap-3">
+                <a href="Readmore.html" class="btn btn-success">
+                    <i class="fas fa-book"></i> Read Story
+                </a>
+                <a href="foodHub.html" class="btn btn-outline-success">
+                    <i class="fas fa-eye"></i> View Menu
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Category Filter Buttons -->
+<div class="container mt-5">
+    <h3 class="mb-4" style="color: #059669; font-weight: bold;">Our Menu</h3>
+    <div class="category-buttons mb-4 d-flex flex-wrap gap-2">
+        <button class="btn btn-success active" onclick="filterMenu('all', this)">All Items</button>
+        <button class="btn btn-outline-success" onclick="filterMenu('breakfast', this)">Breakfast</button>
+        <button class="btn btn-outline-success" onclick="filterMenu('lunch', this)">Lunch</button>
+        <button class="btn btn-outline-success" onclick="filterMenu('snacks', this)">Snacks</button>
+        <button class="btn btn-outline-success" onclick="filterMenu('drink', this)">Drinks</button>
+    </div>
+</div>
+
+<!-- Menu Container -->
+<div class="container">
+    <div class="menu-container">
+        <!-- Menu Item 1 -->
+        <div class="menu-item breakfast card border-0 shadow-sm">
+            <img src="/frontend/img/add_Ricepork.jpg" alt="Rice with Pork" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <span class="badge badge-success mb-2">Available</span>
+                <h5 class="card-title">Rice with Pork</h5>
+                <p class="card-text text-muted small">Freshly cooked jasmine rice with tender pork and seasonal vegetables.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="h5 m-0" style="color: #10b981;">$2.50</span>
+                    <span>⭐ 4.6</span>
+                </div>
+                <a href="AddToMenu.html" class="btn btn-success btn-sm w-100">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 2 -->
+        <div class="menu-item breakfast card border-0 shadow-sm">
+            <img src="/frontend/img/noddle.jpg" alt="Noodle Soup" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <span class="badge badge-success mb-2">Available</span>
+                <h5 class="card-title">Noodle Soup</h5>
+                <p class="card-text text-muted small">Fluffy egg noodles in rich broth with toppings and fresh herbs.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="h5 m-0" style="color: #10b981;">$2.00</span>
+                    <span>⭐ 4.8</span>
+                </div>
+                <a href="AddToMenu.html" class="btn btn-success btn-sm w-100">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 3 -->
+        <div class="menu-item drink card border-0 shadow-sm">
+            <img src="/frontend/img/coffe.jpg" alt="Iced Coffee" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <span class="badge badge-success mb-2">Available</span>
+                <h5 class="card-title">Iced Coffee</h5>
+                <p class="card-text text-muted small">Premium roasted beans brewed to perfection over ice.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="h5 m-0" style="color: #10b981;">$1.50</span>
+                    <span>⭐ 4.9</span>
+                </div>
+                <a href="AddToMenu.html" class="btn btn-success btn-sm w-100">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 4 -->
+        <div class="menu-item snacks card border-0 shadow-sm">
+            <img src="/frontend/img/sandwich.jpg" alt="Sandwich" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <span class="badge badge-success mb-2">Available</span>
+                <h5 class="card-title">Sandwich Combo</h5>
+                <p class="card-text text-muted small">Fresh bread with grilled chicken, lettuce, and special sauce.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="h5 m-0" style="color: #10b981;">$3.00</span>
+                    <span>⭐ 4.5</span>
+                </div>
+                <a href="AddToMenu.html" class="btn btn-success btn-sm w-100">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 5 -->
+        <div class="menu-item snacks card border-0 shadow-sm">
+            <img src="/frontend/img/donut.jpg" alt="Donut" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <span class="badge badge-success mb-2">Available</span>
+                <h5 class="card-title">Glazed Donut</h5>
+                <p class="card-text text-muted small">Fresh baked donuts with smooth glaze and delicious flavor.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="h5 m-0" style="color: #10b981;">$1.20</span>
+                    <span>⭐ 4.7</span>
+                </div>
+                <a href="AddToMenu.html" class="btn btn-success btn-sm w-100">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 6 -->
+        <div class="menu-item drink card border-0 shadow-sm">
+            <img src="/frontend/img/cocacola.jpg" alt="Coca Cola" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <span class="badge badge-success mb-2">Available</span>
+                <h5 class="card-title">Coca Cola</h5>
+                <p class="card-text text-muted small">Ice-cold Coca Cola to refresh your day.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="h5 m-0" style="color: #10b981;">$1.00</span>
+                    <span>⭐ 4.6</span>
+                </div>
+                <a href="AddToMenu.html" class="btn btn-success btn-sm w-100">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 7 -->
+        <div class="menu-item drink card border-0 shadow-sm">
+            <img src="/frontend/img/fanta.jpg" alt="Fanta" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <span class="badge badge-success mb-2">Available</span>
+                <h5 class="card-title">Fanta Orange</h5>
+                <p class="card-text text-muted small">Refreshing fruity drink to brighten your meal.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="h5 m-0" style="color: #10b981;">$1.00</span>
+                    <span>⭐ 4.5</span>
+                </div>
+                <a href="AddToMenu.html" class="btn btn-success btn-sm w-100">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 8 -->
+        <div class="menu-item lunch card border-0 shadow-sm">
+            <img src="/frontend/img/bread.jpg" alt="Bread" class="card-img-top" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <span class="badge badge-success mb-2">Available</span>
+                <h5 class="card-title">Fresh Bread</h5>
+                <p class="card-text text-muted small">Artisan bread baked fresh daily for your meals.</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="h5 m-0" style="color: #10b981;">$1.50</span>
+                    <span>⭐ 4.8</span>
+                </div>
+                <a href="AddToMenu.html" class="btn btn-success btn-sm w-100">
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white mt-5 py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <h5 class="font-weight-bold mb-3">🍴 Campus Canteen</h5>
+                <p class="text-muted small">Serving fresh, delicious meals to students since 2020. Quality food, great prices!</p>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="font-weight-bold mb-3">Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li><a href="/HTML/index.html" class="text-muted text-decoration-none small">Home</a></li>
+                    <li><a href="/HTML/foodHub.html" class="text-muted text-decoration-none small">Shop</a></li>
+                    <li><a href="/HTML/blog.html" class="text-muted text-decoration-none small">Blog</a></li>
+                    <li><a href="/HTML/Contact.html" class="text-muted text-decoration-none small">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="font-weight-bold mb-3">Hours</h6>
+                <p class="text-muted small">Mon–Fri: <span id="openTime">7</span>:00 AM to <span id="closeTime">3</span>:00 PM</p>
+                <p class="text-muted small" id="Isopen">We are Open</p>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="font-weight-bold mb-3">Contact</h6>
+                <p class="text-muted small">📧 canteen@campus.edu</p>
+                <p class="text-muted small">📞 +1-800-CANTEEN</p>
+                <div class="mt-3">
+                    <a href="#" class="text-success me-2"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-success me-2"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-success me-2"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="bg-secondary">
+        <div class="text-center text-muted">
+            <p class="small mb-0">&copy; 2026 Campus Canteen. All rights reserved. | Design by Foundation Year Students</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/JS/java.js" defer></script>
+
+</body>
+</html>

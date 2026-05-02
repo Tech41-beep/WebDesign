@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>/* Tab Styling */
+.food-info-tabs {
+    margin-top: 30px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tab-headers {
+    display: flex;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+.tab-link {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-weight: bold;
+    color: #666;
+    transition: 0.3s;
+}
+
+.tab-link.active {
+    color: #ff6600; /* Matching your orange */
+    border-bottom: 3px solid #ff6600;
+    background: white;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.tab-content.show {
+    display: block;
+}
+
+/* Related Dishes Grid */
+.related-dishes {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 2px solid #f1f1f1;
+}
+
+.dish-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.dish-mini-card {
+    text-align: center;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.dish-mini-card:hover {
+    transform: translateY(-5px);
+}
+
+.dish-mini-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 5px;
+}</style>
+</head>
+<body>
+    
+    <div class="food-info-tabs">
+    <div class="tab-headers">
+        <button class="tab-link active" onclick="openTab(event, 'Description')">Description</button>
+        <button class="tab-link" onclick="openTab(event, 'Ingredients')">Ingredients</button>
+        <button class="tab-link" onclick="openTab(event, 'Nutrition')">Nutrition</button>
+    </div>
+
+    <div id="Description" class="tab-content show">
+        <p>Delicious wok-fried rice cooked with fresh vegetables, egg, and chef's special seasoning.</p>
+    </div>
+
+    <div id="Ingredients" class="tab-content">
+        <ul>
+            <li>Jasmine Rice</li>
+            <li>BBQ Pork (Char Siu)</li>
+            <li>Free-range Eggs</li>
+            <li>Organic Bok Choy</li>
+        </ul>
+    </div>
+
+    <div id="Nutrition" class="tab-content">
+        <p>Calories: 450 kcal | Protein: 18g | Carbs: 55g | Fats: 12g</p>
+    </div>
+</div>
+<section class="related-dishes">
+    <h3 class="section-title">Complete Your Meal</h3>
+    <div class="dish-grid">
+        <div class="dish-mini-card">
+            <img src="./img/spring-rolls.jpg" alt="Spring Rolls">
+            <h4>Crispy Spring Rolls</h4>
+            <p>$2.00</p>
+            <button class="btn-add-small">+</button>
+        </div>
+        
+        <div class="dish-mini-card">
+            <img src="./img/iced-tea.jpg" alt="Iced Tea">
+            <h4> Iced Tea</h4>
+            <p>$1.50</p>
+            <button class="btn-add-small">+</button>
+        </div>
+    </div>
+</section>
+<script src="/JS/test.js"></script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Shop | Campus Canteen</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <link rel="stylesheet" href="../CSS/blog.css">
+    <link rel="stylesheet" href="../CSS/menu.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .menu-icon {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .menu-icon {
+                display: block;
+                cursor: pointer;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100px;
+                left: 0;
+                right: 0;
+                background-color: #fff;
+                padding: 20px;
+                z-index: 100;
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+        }
+
+        .foodHub {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .foodHub h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .foodHub span {
+            color: #f97316;
+        }
+
+        .category-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 30px 0;
+            justify-content: center;
+        }
+
+        .category-buttons button {
+            padding: 10px 20px;
+            border: 2px solid #10b981;
+            background: white;
+            color: #10b981;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .category-buttons button.active {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .category-buttons button:hover {
+            transform: scale(1.05);
+        }
+
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 30px 0;
+            margin-bottom: 50px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #10b981;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .menu-item-body {
+            padding: 20px;
+            position: relative;
+        }
+
+        .menu-item h3 {
+            margin: 0 0 10px 0;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #10b981;
+        }
+
+        .rating {
+            color: #f97316;
+        }
+
+        .add-to-menu {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #10b981;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .add-to-menu:hover {
+            background-color: #059669;
+            text-decoration: none;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .filter-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            border-radius: 50px;
+            padding: 12px 20px;
+            border: 2px solid #10b981;
+        }
+
+        .search-box input:focus {
+            border-color: #059669;
+            outline: none;
+            box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar fixed-top bg-white shadow-lg" style="z-index: 99;">
+    <div class="container-fluid d-flex justify-content-between align-items-center px-4">
+        <div class="menu-icon" id="menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <h1 class="logo m-0" style="font-size: 1.5rem; color: #10b981; font-weight: bold;">🍴 Campus Canteen</h1>
+
+        <div class="nav-links d-flex" id="nav-links" style="gap: 1.5rem;">
+            <a href="index.html" class="text-dark text-decoration-none fw-bold">Home</a>
+            <a href="foodHub.html" class="text-dark text-decoration-none fw-bold">Shop</a>
+            <a href="blog.html" class="text-dark text-decoration-none fw-bold">Blog</a>
+            <a href="card.html" class="text-dark text-decoration-none fw-bold">About</a>
+            <a href="Contact.html" class="text-dark text-decoration-none fw-bold">Contact</a>
+        </div>
+
+        <button class="btn btn-success text-white px-4" style="border-radius: 50px;">
+            <i class="fas fa-shopping-cart"></i> Cart
+        </button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="foodHub">
+    <h1>Our Menu</h1>
+    <p style="font-size: 1.1rem; margin-top: 10px;">Discover fresh, delicious food prepared with love</p>
+</div>
+
+<!-- Filter Section -->
+<div class="container mt-5">
+    <div class="filter-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" class="form-control" placeholder="🔍 Search menu items..." style="border-radius: 50px;">
+        </div>
+        
+        <div class="category-buttons">
+            <button class="active" onclick="filterMenu('all', this)">
+                <i class="fas fa-th"></i> All Items
+            </button>
+            <button onclick="filterMenu('breakfast', this)">
+                <i class="fas fa-sun"></i> Breakfast
+            </button>
+            <button onclick="filterMenu('lunch', this)">
+                <i class="fas fa-utensils"></i> Lunch
+            </button>
+            <button onclick="filterMenu('snacks', this)">
+                <i class="fas fa-cookie"></i> Snacks
+            </button>
+            <button onclick="filterMenu('drink', this)">
+                <i class="fas fa-coffee"></i> Drinks
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Menu Container -->
+<div class="container">
+    <div class="menu-container">
+        <!-- Menu Item 1 -->
+        <div class="menu-item breakfast">
+            <img src="../img/add_Ricepork.jpg" alt="Rice with Pork">
+            <div class="menu-item-body">
+                <span class="status-badge">Available</span>
+                <h3>Rice with Pork</h3>
+                <p class="description">Freshly cooked jasmine rice with tender pork and seasonal vegetables.</p>
+                <div class="card-footer">
+                    <span class="price">$2.50</span>
+                    <span class="rating">⭐ 4.6</span>
+                </div>
+                <a href="AddToMenu.html" class="add-to-menu">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 2 -->
+        <div class="menu-item breakfast">
+            <img src="../img/noddle.jpg" alt="Noodle Soup">
+            <div class="menu-item-body">
+                <span class="status-badge">Available</span>
+                <h3>Noodle Soup</h3>
+                <p class="description">Fluffy egg noodles in rich broth with toppings and fresh herbs.</p>
+                <div class="card-footer">
+                    <span class="price">$2.00</span>
+                    <span class="rating">⭐ 4.8</span>
+                </div>
+                <a href="AddToMenu.html" class="add-to-menu">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 3 -->
+        <div class="menu-item drink">
+            <img src="../img/coffe.jpg" alt="Iced Coffee">
+            <div class="menu-item-body">
+                <span class="status-badge">Available</span>
+                <h3>Iced Coffee</h3>
+                <p class="description">Premium roasted beans brewed to perfection over ice.</p>
+                <div class="card-footer">
+                    <span class="price">$1.50</span>
+                    <span class="rating">⭐ 4.9</span>
+                </div>
+                <a href="AddToMenu.html" class="add-to-menu">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 4 -->
+        <div class="menu-item snacks">
+            <img src="../img/sandwich.jpg" alt="Sandwich">
+            <div class="menu-item-body">
+                <span class="status-badge">Available</span>
+                <h3>Sandwich Combo</h3>
+                <p class="description">Fresh bread with grilled chicken, lettuce, and special sauce.</p>
+                <div class="card-footer">
+                    <span class="price">$3.00</span>
+                    <span class="rating">⭐ 4.5</span>
+                </div>
+                <a href="AddToMenu.html" class="add-to-menu">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 5 -->
+        <div class="menu-item snacks">
+            <img src="../img/donut.jpg" alt="Donut">
+            <div class="menu-item-body">
+                <span class="status-badge">Available</span>
+                <h3>Glazed Donut</h3>
+                <p class="description">Fresh baked donuts with smooth glaze and delicious flavor.</p>
+                <div class="card-footer">
+                    <span class="price">$1.20</span>
+                    <span class="rating">⭐ 4.7</span>
+                </div>
+                <a href="AddToMenu.html" class="add-to-menu">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 6 -->
+        <div class="menu-item drink">
+            <img src="../img/cocacola.jpg" alt="Coca Cola">
+            <div class="menu-item-body">
+                <span class="status-badge">Available</span>
+                <h3>Coca Cola</h3>
+                <p class="description">Ice-cold Coca Cola to refresh your day.</p>
+                <div class="card-footer">
+                    <span class="price">$1.00</span>
+                    <span class="rating">⭐ 4.6</span>
+                </div>
+                <a href="AddToMenu.html" class="add-to-menu">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 7 -->
+        <div class="menu-item drink">
+            <img src="../img/fanta.jpg" alt="Fanta">
+            <div class="menu-item-body">
+                <span class="status-badge">Available</span>
+                <h3>Fanta Orange</h3>
+                <p class="description">Refreshing fruity drink to brighten your meal.</p>
+                <div class="card-footer">
+                    <span class="price">$1.00</span>
+                    <span class="rating">⭐ 4.5</span>
+                </div>
+                <a href="AddToMenu.html" class="add-to-menu">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 8 -->
+        <div class="menu-item lunch">
+            <img src="../img/bread.jpg" alt="Bread">
+            <div class="menu-item-body">
+                <span class="status-badge">Available</span>
+                <h3>Fresh Bread</h3>
+                <p class="description">Artisan bread baked fresh daily for your meals.</p>
+                <div class="card-footer">
+                    <span class="price">$1.50</span>
+                    <span class="rating">⭐ 4.8</span>
+                </div>
+                <a href="AddToMenu.html" class="add-to-menu">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 9 -->
+        <div class="menu-item breakfast">
+            <img src="../img/pancake.jpg" alt="Pancakes">
+            <div class="menu-item-body">
+                <span class="status-badge">Available</span>
+                <h3>Pancake Stack</h3>
+                <p class="description">Fluffy pancakes with butter, syrup, and fresh berries.</p>
+                <div class="card-footer">
+                    <span class="price">$4.00</span>
+                    <span class="rating">⭐ 4.9</span>
+                </div>
+                <a href="AddToMenu.html" class="add-to-menu">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 10 -->
+        <div class="menu-item lunch">
+            <img src="../img/khaoko.jpg" alt="Rice Bowl">
+            <div class="menu-item-body">
+                <span class="status-badge">Available</span>
+                <h3>Rice Bowl Special</h3>
+                <p class="description">Mix of rice, protein, and fresh vegetables in a perfect balance.</p>
+                <div class="card-footer">
+                    <span class="price">$2.75</span>
+                    <span class="rating">⭐ 4.7</span>
+                </div>
+                <a href="AddToMenu.html" class="add-to-menu">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 11 -->
+        <div class="menu-item breakfast">
+            <img src="../img/japannoddle.jpg" alt="Japanese Ramen">
+            <div class="menu-item-body">
+                <span class="status-badge">Available</span>
+                <h3>Japanese Ramen</h3>
+                <p class="description">Authentic ramen with pork bone broth and fresh toppings.</p>
+                <div class="card-footer">
+                    <span class="price">$3.50</span>
+                    <span class="rating">⭐ 4.9</span>
+                </div>
+                <a href="AddToMenu.html" class="add-to-menu">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+
+        <!-- Menu Item 12 -->
+        <div class="menu-item lunch">
+            <img src="../img/add_Ricepork.jpg" alt="Pork Rice">
+            <div class="menu-item-body">
+                <span class="status-badge">Available</span>
+                <h3>Pork Rice</h3>
+                <p class="description">Tender pork served over perfectly cooked jasmine rice.</p>
+                <div class="card-footer">
+                    <span class="price">$2.50</span>
+                    <span class="rating">⭐ 4.6</span>
+                </div>
+                <a href="AddToMenu.html" class="add-to-menu">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white py-5 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <h5 class="font-weight-bold mb-3">🍴 Campus Canteen</h5>
+                <p class="text-muted small">Serving fresh, delicious meals to students since 2020.</p>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="font-weight-bold mb-3">Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li><a href="/HTML/index.html" class="text-muted text-decoration-none small">Home</a></li>
+                    <li><a href="/HTML/foodHub.html" class="text-muted text-decoration-none small">Shop</a></li>
+                    <li><a href="/HTML/blog.html" class="text-muted text-decoration-none small">Blog</a></li>
+                    <li><a href="/HTML/Contact.html" class="text-muted text-decoration-none small">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="font-weight-bold mb-3">Hours</h6>
+                <p class="text-muted small">Mon–Fri: 7:00 AM to 3:00 PM</p>
+                <p class="text-muted small">Sat–Sun: Closed</p>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="font-weight-bold mb-3">Follow Us</h6>
+                <div>
+                    <a href="#" class="text-success me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="text-success me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-success me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="bg-secondary">
+        <div class="text-center text-muted">
+            <p class="small mb-0">&copy; 2026 Campus Canteen. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../JS/java.js" defer></script>
+</body>
+</html>

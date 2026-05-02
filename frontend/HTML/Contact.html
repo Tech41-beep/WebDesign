@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Contact Us | Campus Canteen</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .menu-icon {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .menu-icon {
+                display: block;
+                cursor: pointer;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100px;
+                left: 0;
+                right: 0;
+                background-color: #fff;
+                padding: 20px;
+                z-index: 100;
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+        }
+
+        .contact-container {
+            margin-top: 120px;
+            padding-bottom: 50px;
+        }
+
+        .hero-contact {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero-contact h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .contact-info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .contact-info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .contact-info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-info-card i {
+            font-size: 2.5rem;
+            color: #10b981;
+            margin-bottom: 15px;
+        }
+
+        .contact-info-card h4 {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .contact-info-card p {
+            color: #666;
+            margin: 0;
+        }
+
+        .form-section {
+            background-color: #f8f9fa;
+            padding: 50px 30px;
+            border-radius: 10px;
+            margin: 50px 0;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .form-control {
+            border: 2px solid #10b981;
+            border-radius: 5px;
+            padding: 12px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #059669;
+            box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25);
+            outline: none;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .btn-submit {
+            background-color: #10b981;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background-color: #059669;
+            transform: scale(1.02);
+        }
+
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .map-container {
+            margin: 50px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .faq-section {
+            margin: 50px 0;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .faq-item h5 {
+            margin: 0;
+            font-weight: bold;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-answer {
+            display: none;
+            margin-top: 15px;
+            color: #666;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar fixed-top bg-white shadow-lg" style="z-index: 99;">
+    <div class="container-fluid d-flex justify-content-between align-items-center px-4">
+        <div class="menu-icon" id="menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <h1 class="logo m-0" style="font-size: 1.5rem; color: #10b981; font-weight: bold;">🍴 Campus Canteen</h1>
+
+        <div class="nav-links d-flex" id="nav-links" style="gap: 1.5rem;">
+            <a href="index.html" class="text-dark text-decoration-none fw-bold">Home</a>
+            <a href="foodHub.html" class="text-dark text-decoration-none fw-bold">Shop</a>
+            <a href="blog.html" class="text-dark text-decoration-none fw-bold">Blog</a>
+            <a href="card.html" class="text-dark text-decoration-none fw-bold">About</a>
+            <a href="Contact.html" class="text-dark text-decoration-none fw-bold">Contact</a>
+        </div>
+
+        <button class="btn btn-success text-white px-4" style="border-radius: 50px;">
+            <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+    </div>
+</nav>
+
+<!-- Contact Container -->
+<div class="contact-container">
+    <!-- Hero Section -->
+    <div class="hero-contact">
+        <h1>Contact Us</h1>
+        <p style="font-size: 1.1rem; margin-top: 15px;">We'd love to hear from you! Get in touch with any questions or feedback.</p>
+    </div>
+
+    <!-- Contact Info Cards -->
+    <div class="container">
+        <div class="contact-info-section">
+            <div class="contact-info-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>Location</h4>
+                <p>Building A, Ground Floor<br>Campus Main Street<br>University Campus</p>
+            </div>
+
+            <div class="contact-info-card">
+                <i class="fas fa-phone"></i>
+                <h4>Phone</h4>
+                <p>+1-800-CANTEEN<br>+1-555-FOOD-NOW<br>Available Mon-Fri: 7AM-3PM</p>
+            </div>
+
+            <div class="contact-info-card">
+                <i class="fas fa-envelope"></i>
+                <h4>Email</h4>
+                <p>canteen@campus.edu<br>support@campuscanteen.edu<br>feedback@campuscanteen.edu</p>
+            </div>
+
+            <div class="contact-info-card">
+                <i class="fas fa-clock"></i>
+                <h4>Hours</h4>
+                <p>Mon-Fri: 7:00 AM - 3:00 PM<br>Sat-Sun: Closed<br>Holidays: Closed</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Form Section -->
+    <div class="container">
+        <div class="form-section">
+            <h2 style="text-align: center; color: #059669; font-weight: bold; margin-bottom: 30px;">Send us a Message</h2>
+            
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Your message has been sent successfully! We'll respond soon.
+            </div>
+            
+            <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-circle"></i> Please fill in all fields correctly.
+            </div>
+
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="fullname">Full Name *</label>
+                            <input type="text" class="form-control" id="fullname" name="fullname" placeholder="Your full name" required>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="your.email@example.com" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="Your phone number">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select class="form-control" id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="inquiry">General Inquiry</option>
+                                <option value="complaint">Complaint</option>
+                                <option value="suggestion">Suggestion</option>
+                                <option value="partnership">Partnership</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea class="form-control" id="message" name="message" placeholder="Please share your message here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="agree" name="agree" required>
+                        <label class="form-check-label" for="agree">
+                            I agree to the terms and conditions
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Map Section -->
+    <div class="container">
+        <h3 style="color: #059669; font-weight: bold; margin-bottom: 20px;">Find Us On Map</h3>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3909.002084896844!2d104.91238!3d11.568359!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31095256c3c3c3c3%3A0x1234567890!2sUniversity%20Campus!5e0!3m2!1sen!2skh!4v1234567890123" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="container mt-5 mb-5">
+        <h2 style="text-align: center; color: #059669; font-weight: bold; margin-bottom: 30px;">Frequently Asked Questions</h2>
+        
+        <div class="faq-section">
+            <div class="faq-item">
+                <h5>
+                    <span>What are your operating hours?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </h5>
+                <div class="faq-answer">
+                    We are open Monday to Friday from 7:00 AM to 3:00 PM. We are closed on weekends and holidays.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <h5>
+                    <span>Do you offer online ordering?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </h5>
+                <div class="faq-answer">
+                    Yes! You can order online through our website or mobile app. Just add items to your cart and choose your pickup time.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <h5>
+                    <span>Can you accommodate dietary restrictions?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </h5>
+                <div class="faq-answer">
+                    Absolutely! We offer vegetarian, vegan, and gluten-free options. Please let us know your dietary needs when ordering.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <h5>
+                    <span>What payment methods do you accept?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </h5>
+                <div class="faq-answer">
+                    We accept cash, credit cards, debit cards, and mobile payment apps. All major payment methods are supported.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <h5>
+                    <span>How can I provide feedback?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </h5>
+                <div class="faq-answer">
+                    We'd love to hear from you! Use this contact form or email us at feedback@campuscanteen.edu. Your feedback helps us improve!
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <h5>
+                    <span>Do you offer catering for events?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </h5>
+                <div class="faq-answer">
+                    Yes, we offer catering services for campus events! Please contact us at canteen@campus.edu for a quote.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <h5 class="font-weight-bold mb-3">🍴 Campus Canteen</h5>
+                <p class="text-muted small">Serving fresh, delicious meals to students since 2020.</p>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="font-weight-bold mb-3">Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li><a href="/HTML/index.html" class="text-muted text-decoration-none small">Home</a></li>
+                    <li><a href="/HTML/foodHub.html" class="text-muted text-decoration-none small">Shop</a></li>
+                    <li><a href="/HTML/blog.html" class="text-muted text-decoration-none small">Blog</a></li>
+                    <li><a href="/HTML/card.html" class="text-muted text-decoration-none small">About</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="font-weight-bold mb-3">Hours</h6>
+                <p class="text-muted small">Mon–Fri: 7:00 AM to 3:00 PM</p>
+                <p class="text-muted small">Sat–Sun: Closed</p>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="font-weight-bold mb-3">Follow Us</h6>
+                <div>
+                    <a href="#" class="text-success me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="text-success me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-success me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="bg-secondary">
+        <div class="text-center text-muted">
+            <p class="small mb-0">&copy; 2026 Campus Canteen. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../JS/java.js" defer></script>
+
+<script>
+    // Handle form submission
+    function handleSubmit(event) {
+        event.preventDefault();
+        
+        const form = document.getElementById('contactForm');
+        const fullname = document.getElementById('fullname').value;
+        const email = document.getElementById('email').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
+        
+        // Simple validation
+        if (fullname && email && subject && message) {
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+            form.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        } else {
+            document.getElementById('errorMessage').style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+    }
+
+    // FAQ Toggle
+    document.querySelectorAll('.faq-item').forEach(item => {
+        item.addEventListener('click', function() {
+            this.classList.toggle('active');
+            this.querySelectorAll('i').forEach(icon => {
+                if (icon.classList.contains('fa-chevron-down')) {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else if (icon.classList.contains('fa-chevron-up')) {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

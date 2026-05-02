@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Campus Canteen Blog | Food Stories & Tips</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/blog.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .menu-icon {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .menu-icon {
+                display: block;
+                cursor: pointer;
+                font-size: 1.8rem;
+                color: #333;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100px;
+                left: 0;
+                right: 0;
+                background-color: #fff;
+                padding: 20px;
+                z-index: 100;
+                display: none;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+        }
+
+        .blog-container {
+            margin-top: 120px;
+            padding-bottom: 50px;
+        }
+
+        .featured-article {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 10px;
+            margin-bottom: 50px;
+        }
+
+        .featured-article h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .featured-article p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .btn-featured {
+            background-color: #f97316;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-featured:hover {
+            transform: scale(1.05);
+            background-color: #ea580c;
+            text-decoration: none;
+            color: white;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .img-container {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .blog-card:hover .img-container img {
+            transform: scale(1.1);
+        }
+
+        .tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #10b981;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .blog-content h3 {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .blog-content p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #999;
+            font-size: 0.9rem;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .read-more {
+            color: #10b981;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .read-more:hover {
+            color: #059669;
+            text-decoration: none;
+        }
+        .btn{
+            background-color: #ea580c;
+            padding: 10px 20px;
+        }
+        .btn-chef{
+            background-color: #f97316;
+            color: white;
+            padding: 5px 9px;
+            margin-right:12px;
+            
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar fixed-top bg-white shadow-lg" style="z-index: 99;">
+    <div class="container-fluid d-flex justify-content-between align-items-center px-4">
+        <div class="menu-icon" id="menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <h1 class="logo m-0" style="font-size: 1.5rem; color: #10b981; font-weight: bold;">🍴 Campus Canteen</h1>
+
+        <div class="nav-links d-flex" id="nav-links" style="gap: 1.5rem;">
+            <a href="index.html" class="text-dark text-decoration-none fw-bold">Home</a>
+            <a href="foodHub.html" class="text-dark text-decoration-none fw-bold">Shop</a>
+            <a href="blog.html" class="text-dark text-decoration-none fw-bold">Blog</a>
+            <a href="card.html" class="text-dark text-decoration-none fw-bold">About</a>
+            <a href="Contact.html" class="text-dark text-decoration-none fw-bold">Contact</a>
+        </div>
+
+        <button class="btn btn-success text-white px-4" style="border-radius: 50px;">
+            <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+    </div>
+</nav>
+
+<!-- Blog Container -->
+<div class="blog-container">
+    <div class="container">
+        <!-- Featured Article -->
+        <section class="featured-article">
+            <div class="btn-chef mb-3">
+                <i class="fas fa-star"></i> Chef's Choice
+            </div>
+            <h2>The Secret to the Perfect Campus Ramen</h2>
+            <p>Our head chef reveals the 24-hour broth process that makes our Wednesday special so famous among students. Learn the techniques and ingredients that create this unforgettable dish!</p>
+            <a href="/HTML/Readmore.html" class="btn">
+                <i class="fas fa-book"></i> Read Full Story
+            </a>
+        </section>
+
+        <!-- Blog Posts Grid -->
+        <div class="blog-grid">
+            <!-- Blog Post 1 -->
+            <div class="blog-card">
+                <div class="img-container">
+                    <img src="/img/sandwich.jpg" alt="Healthy Salads">
+                    <span class="tag">Nutrition</span>
+                </div>
+                <div class="blog-content">
+                    <h3>5 Quick Salads for Busy Students</h3>
+                    <p>Staying healthy during finals week is easier than you think. Discover our top 5 quick salad recipes that you can prepare in under 10 minutes.</p>
+                    <div class="card-footer">
+                        <span><i class="fas fa-clock"></i> 5 min read</span>
+                        <a href="/HTML/Readmore.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 2 -->
+            <div class="blog-card">
+                <div class="img-container">
+                    <img src="/img/bread.jpg" alt="Morning Smoothies">
+                    <span class="tag">Recipes</span>
+                </div>
+                <div class="blog-content">
+                    <h3>Brain-Boost Morning Smoothies</h3>
+                    <p>Kickstart your morning with these energy-packed recipes. Perfect for students who need that extra boost before lectures and exams.</p>
+                    <div class="card-footer">
+                        <span><i class="fas fa-clock"></i> 3 min read</span>
+                        <a href="/HTML/Readmore.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 3 -->
+            <div class="blog-card">
+                <div class="img-container">
+                    <img src="/img/chill.jpg" alt="Local Farmers">
+                    <span class="tag">Behind the Scenes</span>
+                </div>
+                <div class="blog-content">
+                    <h3>Meet Our Local Farmers</h3>
+                    <p>Where does your lunch come from? We visited the local organic farms that supply fresh ingredients to our canteen every week.</p>
+                    <div class="card-footer">
+                        <span><i class="fas fa-clock"></i> 8 min read</span>
+                        <a href="/HTML/Readmore.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 4 -->
+            <div class="blog-card">
+                <div class="img-container">
+                    <img src="/img/japannoddle.jpg" alt="Japanese Cuisine">
+                    <span class="tag">Food Culture</span>
+                </div>
+                <div class="blog-content">
+                    <h3>Japanese Noodle Traditions</h3>
+                    <p>Explore the rich history and culture behind Japanese noodle dishes. Learn how our chef brings authentic flavors to the campus canteen.</p>
+                    <div class="card-footer">
+                        <span><i class="fas fa-clock"></i> 6 min read</span>
+                        <a href="/HTML/Readmore.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 5 -->
+            <div class="blog-card">
+                <div class="img-container">
+                    <img src="/img/ricepork.jpg" alt="Budget Meals">
+                    <span class="tag">Budget Tips</span>
+                </div>
+                <div class="blog-content">
+                    <h3>Eating Well on a Student Budget</h3>
+                    <p>You don't have to break the bank to eat well. Our canteen offers nutritious, affordable meals perfect for student budgets.</p>
+                    <div class="card-footer">
+                        <span><i class="fas fa-clock"></i> 4 min read</span>
+                        <a href="/HTML/Readmore.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 6 -->
+            <div class="blog-card">
+                <div class="img-container">
+                    <img src="/img/breakfast.jpg" alt="Breakfast Tips">
+                    <span class="tag">Wellness</span>
+                </div>
+                <div class="blog-content">
+                    <h3>Why Breakfast Matters for Students</h3>
+                    <p>Skip breakfast? Big mistake! Discover why eating breakfast improves focus, memory, and overall academic performance throughout the day.</p>
+                    <div class="card-footer">
+                        <span><i class="fas fa-clock"></i> 5 min read</span>
+                        <a href="/HTML/Readmore.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 7 -->
+            <div class="blog-card">
+                <div class="img-container">
+                    <img src="/img/coffe.jpg" alt="Coffee Guide">
+                    <span class="tag">Beverages</span>
+                </div>
+                <div class="blog-content">
+                    <h3>The Ultimate Coffee Guide for Students</h3>
+                    <p>Everything you need to know about coffee - from brewing the perfect cup to understanding caffeine's effects on your studies.</p>
+                    <div class="card-footer">
+                        <span><i class="fas fa-clock"></i> 7 min read</span>
+                        <a href="/HTML/Readmore.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 8 -->
+            <div class="blog-card">
+                <div class="img-container">
+                    <img src="/img/pancake.jpg" alt="Weekend Brunch">
+                    <span class="tag">Special Meals</span>
+                </div>
+                <div class="blog-content">
+                    <h3>Weekend Brunch Specials</h3>
+                    <p>Treat yourself on the weekends! Discover our special brunch menu with pancakes, waffles, and other delightful weekend favorites.</p>
+                    <div class="card-footer">
+                        <span><i class="fas fa-clock"></i> 4 min read</span>
+                        <a href="/HTML/Readmore.html" class="read-more">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div class="bg-light p-5 rounded mt-5 text-center">
+            <h3 class="mb-3" style="color: #059669;">Subscribe to Our Blog</h3>
+            <p class="text-muted mb-4">Get weekly food tips, recipes, and special offers delivered to your email.</p>
+            <div class="input-group" style="max-width: 500px; margin: 0 auto;">
+                <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email">
+                <div class="input-group-append">
+                    <button class="btn btn-success" type="button">
+                        <i class="fas fa-paper-plane"></i> Subscribe
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white py-5 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <h5 class="font-weight-bold mb-3">🍴 Campus Canteen</h5>
+                <p class="text-muted small">Serving fresh, delicious meals to students since 2020.</p>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="font-weight-bold mb-3">Quick Links</h6>
+                <ul class="list-unstyled">
+                    <li><a href="/HTML/index.html" class="text-muted text-decoration-none small">Home</a></li>
+                    <li><a href="/HTML/foodHub.html" class="text-muted text-decoration-none small">Shop</a></li>
+                    <li><a href="/HTML/blog.html" class="text-muted text-decoration-none small">Blog</a></li>
+                    <li><a href="/HTML/Contact.html" class="text-muted text-decoration-none small">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="font-weight-bold mb-3">Hours</h6>
+                <p class="text-muted small">Mon–Fri: 7:00 AM to 3:00 PM</p>
+                <p class="text-muted small">Sat–Sun: Closed</p>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <h6 class="font-weight-bold mb-3">Follow Us</h6>
+                <div>
+                    <a href="#" class="text-success me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="#" class="text-success me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-success me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="bg-secondary">
+        <div class="text-center text-muted">
+            <p class="small mb-0">&copy; 2026 Campus Canteen. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../JS/java.js" defer></script>
+</body>
+</html>

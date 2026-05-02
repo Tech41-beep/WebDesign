@@ -1,0 +1,163 @@
+/* Featured Hero Section */
+.container{
+    margin-top: 100px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #f8f9fa;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+body{
+    background-color: aliceblue;
+}
+.featured-article { 
+    max-width: 1200px;
+    margin: 20px auto;
+    height: 400px;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/img/japannoddle.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+    color: white;
+}
+.featured-article2 { 
+    max-width: 1200px;
+    margin: 20px auto;
+    height: 400px;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/img/ricepork.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+    color: white;
+}
+.featured-content{
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1200px;
+}
+
+.featured-badge {
+    background: #e67e22;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* Image Container Hover Effect */
+img{
+    width: 200px;
+    height: 200px;
+}
+.img-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.img-container img {
+    transition: transform 0.5s ease;
+}
+
+.blog-card:hover .img-container img {
+    transform: scale(1.1); /* Zooms in slightly on hover */
+}
+
+/* Card Footer for Readability */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    font-size: 0.85rem;
+    color: #95a5a6;
+}
+
+/* Smooth Scrolling Experience */
+.blog-grid {
+    display: grid;
+       grid-template-rows: repeat(2,1fr);
+    grid-template-columns: repeat(4,1fr);
+    justify-content: center;
+    align-items: center;
+    margin: 30px 40px;
+    
+  
+    gap: 25px;
+    padding: 40px 0;
+}
+
+.blog-card {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    width: 300px;
+    height: 390px;
+}
+
+.blog-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    background-color: aliceblue;
+    cursor : pointer ;
+}
+.container-blog{
+     display:block;
+    gap: 30px;
+}
+img{
+    width: 200px;
+    height:200px ;
+}
+.btn-featured{
+    color: white;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+ .btn-featured:hover{
+    color: red;
+    cursor : pointer;
+  
+    text-decoration: underline;
+}
+
+/* Default — Mobile First (smallest screens) */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr); /* 1 column */
+    gap: 20px;
+}
+
+/* Tablet (≥576px) — 2 columns */
+@media (min-width: 576px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Larger Tablet (≥768px) — 3 columns */
+@media (min-width: 768px) {
+    .blog-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Desktop (≥1024px) — 4 columns */
+@media (min-width: 1024px) {
+    .blog-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+.menu-icon {
+    display: none; /* Hidden on desktop */
+}
+
+
